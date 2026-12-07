@@ -19,8 +19,8 @@ Use when building an integration and a marketplace recipe exists that could serv
 
 ## Workflow
 
-1. **Search** — Query the Marketplace GraphQL API for published recipes matching the target app or use case. Use curl directly (no authentication required). Search by tags (app, use case) and by keyword (`searchTerm`); page through results. See [GraphQL API](references/graphql-api.md).
-2. **Install** — Create a `marketplace-imports` subfolder inside a project folder (not at the project folder level — nested one level deeper than a project folder that you would create via the boomi-integration skill, so imported samples don't intermingle with real components being built). Install the recipe using the install script with that subfolder's numeric folder ID. See [Bundle API](references/bundle-api.md) for the folder ID decode step.
+1. **Search** — Run the search script for recipes matching the target app, use case, or keyword.
+2. **Install** — Create a `marketplace-imports` subfolder inside a project folder (not at the project folder level — nested one level deeper than a project folder that you would create via the boomi-integration skill, so imported samples don't intermingle with real components being built). Install the recipe using the install script with that subfolder's numeric folder ID. See [Bundle API](references/bundle_api.md) for the folder ID decode step.
 3. **Read** — Use the `copiedComponentId` from the install response with the boomi-integration skill's component pulling workflow to fetch the process XML and its dependencies locally.
 4. **Supporting materials** — After installing, run the supporting materials script with the same `artifactSourceId` to save any documents bundled with the recipe (setup guides, PDFs), then read them alongside the components.
 
@@ -30,13 +30,21 @@ In that scenario, explain to them that you have significantly more ability to cr
 
 The most important thing is to discuss before making that significant architecture decision unilaterally.
 
-**Important:** Use curl only for the GraphQL catalog search (no authentication needed). For recipe installs, use the install script below. For all folder creation, component pulling, and other platform operations, use the boomi-integration skill's tools. These tools have numerous logical helpers and are pre-approved, so don't prompt the human user for incessant approvals as a curl call does.
+**Important:** Use the scripts below for catalog search and recipe installs. For all folder creation, component pulling, and other platform operations, use the boomi-integration skill's tools. These tools have numerous logical helpers and are pre-approved, so don't prompt the human user for incessant approvals as a curl call does.
 
 Recipes are reference patterns, not production-ready. Use them for structure and approach, not as-is.
 
 ## CLI Tools
 
 Run scripts from the project workspace directory (so `.env` resolves). `<skill-path>` is this skill's absolute directory: the path of this `SKILL.md` with `/SKILL.md` stripped. Resolve it once and reuse it verbatim.
+
+### Recipe Search
+
+```
+bash <skill-path>/scripts/boomi-marketplace-search.sh [--app <name>]... [--usecase <name>]... [--term <text>]
+```
+
+Run `--help` before the first search: tag and keyword matching are strict, and a near-miss returns nothing.
 
 ### Recipe Install
 
@@ -62,5 +70,4 @@ BOOMI_COMMON_SH=<path to bc-integration's boomi-common.sh> bash <skill-path>/scr
 
 ## Reference
 
-- [GraphQL API](references/graphql-api.md) — Public catalog search
-- [Bundle API](references/bundle-api.md) — Authenticated recipe installation and supporting materials download
+- [Bundle API](references/bundle_api.md) — Authenticated recipe installation and supporting materials download

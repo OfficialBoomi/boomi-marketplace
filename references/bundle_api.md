@@ -31,7 +31,7 @@ Handled by the install script via bc-integration's `boomi-common.sh`. Do not con
 
 ```json
 {
-  "bundleId": "<artifactSourceId from GraphQL>",
+  "bundleId": "<artifactSourceId from search>",
   "targetAccountId": "<BOOMI_ACCOUNT_ID>",
   "folderId": "<numeric folder ID>"
 }

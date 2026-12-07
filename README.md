@@ -2,9 +2,13 @@
 
 Search and install Boomi Marketplace recipes as reference samples for AI-assisted integration development. The intended audience of this README.md document is humans seeking to understand the skill.
 
-> **Important:** Boomi Companion is a publicly available developer offering, not an officially supported Boomi product. It is provided as-is and is not covered by Boomi support agreements or SLAs. Boomi curates and maintains this tool on a best-effort basis — treat it as a self-service resource. Boomi reserves the right to modify or discontinue it at any time without notice.
+> **Important:** Boomi Companion is an open source offering, provided as-is and outside the scope of Boomi Support agreements and SLAs. Boomi maintains it on a best-effort basis, and Boomi may update or discontinue it at any time.
 
 This project is licensed under the [BSD-2-Clause License](LICENSE). If you fork or modify this code, you should not use the name "Boomi" for your version.
+
+## Feedback & Issues
+
+Found a bug or have a feature idea? Email developer-offerings@boomi.com with a clear description, steps to reproduce, and any relevant error messages.
 
 ## Documentation
 
@@ -24,10 +28,6 @@ Other skills available as standalone packages for use with other AI agents:
 | Skill | Description |
 |--------|-------------|
 | [boomi-integration](https://github.com/OfficialBoomi/boomi-integration) | Skill for building Boomi integrations |
-
-## Feedback & Issues
-
-Found a bug or have a feature idea? Email developer-offerings@boomi.com with a clear description, steps to reproduce, and any relevant error messages.
 
 ## What is this?
 
@@ -59,7 +59,7 @@ Clone or copy this skill directory into the location your platform uses for agen
 
 ### Workflow
 
-1. **Search** — Describe what you're building. The agent queries the Marketplace GraphQL API for matching recipes (no authentication required).
+1. **Search** — Describe what you're building. The agent runs the search script to find matching recipes (no authentication required).
 2. **Install** — The agent creates a `marketplace-imports` subfolder inside a project folder and runs the install script to deploy the recipe bundle there.
 3. **Read** — The agent uses bc-integration's component pulling workflow to fetch the installed process XML and its dependencies locally for review.
 4. **Supporting materials** — The agent runs the supporting materials script to save any documents bundled with the recipe locally and reads them alongside the components.
@@ -69,7 +69,7 @@ Clone or copy this skill directory into the location your platform uses for agen
 ```
 You: "Find a marketplace recipe for Salesforce to NetSuite integration"
 
-Agent: [Searches the Marketplace GraphQL API]
+Agent: [Runs the search script]
        [Presents matching recipes with descriptions]
 
 You: "Install that one as a reference"
@@ -83,6 +83,12 @@ Agent: [Creates marketplace-imports folder]
 ## Tools Overview
 
 The skill makes the following CLI tools available to the agent:
+
+- `boomi-marketplace-search.sh` — Searches published, installable recipes by tag (app, function, use case, service type, creator) and keyword. No credentials or other plugins required.
+
+```
+bash <skill-path>/scripts/boomi-marketplace-search.sh [--app <name>]... [--usecase <name>]... [--term <text>]
+```
 
 - `boomi-marketplace-install.sh` — Installs a marketplace recipe bundle into a target folder. Handles authentication via bc-integration's shared infrastructure, validates credentials before calling the API, and logs all activity.
 
@@ -102,12 +108,4 @@ BOOMI_COMMON_SH=<path/to/boomi-common.sh> bash <skill-path>/scripts/boomi-market
 
 The skill includes the following reference documentation:
 
-- [GraphQL API](references/graphql-api.md) — Public catalog search queries and response format
-- [Bundle API](references/bundle-api.md) — Authenticated recipe installation and supporting materials download via the Bundle Service API
-
-## Support and Issues
-
-If you encounter issues:
-
-1. Your AI agent can often help troubleshoot and explain issues
-2. We would love your feedback and input via developer-offerings@boomi.com
+- [Bundle API](references/bundle_api.md) — Authenticated recipe installation and supporting materials download via the Bundle Service API

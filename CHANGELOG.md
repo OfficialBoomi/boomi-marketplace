@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.14
+
+- Update README support disclaimer and move Feedback & Issues section up
+
+
+## 0.2.13
+
+- Add recipe search script
+- Fix tag filters matching across categories
+- Replace GraphQL reference with search script
+
+
 ## 0.2.12
 
 - Include AI Agent Recipe and Designer Agent Recipe asset types in marketplace search
